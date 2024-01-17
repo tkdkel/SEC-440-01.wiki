@@ -34,11 +34,11 @@ The final steps for the initial setup of vyos01 were to set up NAT and DNS forwa
 ```
 set nat source rule 10 description "NAT from LAN to WAN"
 set nat source rule 10 outbound-interface eth0
-set nat source rule 10 source address 10.0.5.0/29
+set nat source rule 10 source address 10.0.5.0/24
 set nat source rule 10 translation address masquerade
 ```
 Finally, I set up DNS forwarding:
 ```
 set service dns forwarding listen-address 10.0.5.2
-set service dns forwarding allow-from 10.0.5.0/29
+set service dns forwarding allow-from 10.0.5.0/24
 ```
