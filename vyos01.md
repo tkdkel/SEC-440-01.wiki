@@ -29,7 +29,7 @@ commit
 save
 ```
 
-### Nat and DNS Forwarding
+### NAT and DNS Forwarding
 The final steps for the initial setup of vyos01 were to set up NAT and DNS forwarding. First, NAT was configured:
 ```
 set nat source rule 10 description "NAT from LAN to WAN"
