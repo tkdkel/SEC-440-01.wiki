@@ -39,6 +39,9 @@ set nat source rule 10 translation address masquerade
 ```
 Finally, I set up DNS forwarding:
 ```
-set service dns forwarding listen-address 10.0.5.2
+set service dns forwarding listen-address 10.0.5.1
 set service dns forwarding allow-from 10.0.5.0/24
+set service dns forwarding system
+commit
+save
 ```
