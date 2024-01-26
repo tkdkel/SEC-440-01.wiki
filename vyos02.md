@@ -35,18 +35,18 @@ set nat source rule 10 description "NAT from LAN to WAN"
 set nat source rule 10 outbound-interface eth0
 set nat source rule 10 source address 10.0.5.0/24
 set nat source rule 10 translation address masquerade
-set nat destination rule 10 description 'HTTP to Web01'
-set nat destination rule 10 destination port '80'
-set nat destination rule 10 inbound-interface 'eth0'
-set nat destination rule 10 protocol 'tcp'
-set nat destination rule 10 translation address '10.0.5.100'
-set nat destination rule 10 translation port '80'
-set nat destination rule 20 description 'SSH to Web01'
-set nat destination rule 20 destination port '22'
-set nat destination rule 20 inbound-interface 'eth0'
-set nat destination rule 20 protocol 'tcp'
-set nat destination rule 20 translation address '10.0.5.100'
-set nat destination rule 20 translation port '22'
+set nat destination rule 10 description "HTTP to Web01"
+set nat destination rule 10 destination port 80
+set nat destination rule 10 inbound-interface eth0
+set nat destination rule 10 protocol tcp
+set nat destination rule 10 translation address 10.0.5.100
+set nat destination rule 10 translation port 80
+set nat destination rule 20 description "SSH to Web01"
+set nat destination rule 20 destination port 22
+set nat destination rule 20 inbound-interface eth0
+set nat destination rule 20 protocol tcp
+set nat destination rule 20 translation address 10.0.5.100
+set nat destination rule 20 translation port 22
 ```
 Then the DNS forwarding was set up:
 ```
