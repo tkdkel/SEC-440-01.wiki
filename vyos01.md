@@ -45,3 +45,24 @@ set service dns forwarding system
 commit
 save
 ```
+
+### VRRP
+After all of the machines were connected to one another and the internet, VRRP could be set up. It's important to note that the vyos machines were configured first, then web01 was configured. I set up VRRP on the eth0 interface first:
+```
+set high-availability vrrp group WAN address 10.0.17.106/24
+set high-availability vrrp group WAN interface eth0
+set high-availability vrrp group WAN vrid 156
+set high-availability vrrp group WAN priority 200
+commit
+save
+```
+Once the WAN group was up, I set up LAN as well:
+```
+set high-availability vrrp group LAN address 10.0.5.1/24
+set high-availability vrrp group LAN interface eth1
+set high-availability vrrp group LAN priority 200
+set high-availability vrrp group LAN vrid 10
+commit
+save
+```
+
