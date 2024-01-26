@@ -41,3 +41,21 @@ Then the DNS forwarding was set up:
 set service dns forwarding listen-address 10.0.5.2
 set service dns forwarding allow-from 10.0.5.0/24
 ```
+
+### VRRP
+Like with vyos01, VRRP had to be set up on both interfaces. I started with the WAN interface:
+```
+set high-availability vrrp group WAN address 10.0.17.116/24
+set high-availability vrrp group WAN interface eth0
+set high-availability vrrp group WAN vrid 156
+set high-availability vrrp group WAN priority 100
+commit
+save
+```
+Then I set up the LAN interface:
+```
+set high-availability vrrp group LAN address 10.0.5.1/24
+set high-availability vrrp group LAN interface eth1
+set high-availability vrrp group LAN vrid 10
+set high-availability vrrp group LAN 100
+```
