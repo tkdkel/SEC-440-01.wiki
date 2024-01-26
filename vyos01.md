@@ -30,12 +30,25 @@ save
 ```
 
 ### NAT and DNS Forwarding
-The final steps for the initial setup of vyos01 were to set up NAT and DNS forwarding. First, NAT was configured:
+The final steps for the initial setup of vyos01 were to set up NAT and DNS forwarding. First, a NAT source rule was configured:
 ```
 set nat source rule 10 description "NAT from LAN to WAN"
 set nat source rule 10 outbound-interface eth0
 set nat source rule 10 source address 10.0.5.0/24
 set nat source rule 10 translation address masquerade
+```
+Then I had to put in NAT destination rules in order to have port forwarding with HTTP and SSH to web01:
+```
+set nat destination rule 10 description "HTTP from WAN to Web01"
+set nat destination rule 10 destination port 80
+set nat destination rule 10 inbound-interface eth0
+set nat destination rule 10 protocol tcp
+set nat destination rule 10 translation address 10.0.5.100
+set nat destination rule 20 description "SSH from WAN to Web01"
+set nat destination rule 20 destination port 22
+set nat destination rule 20 inbound-interface eth0
+set nat destination rule 20 protocol tcp
+set nat destination rule 20 translation address 10.0.5.100
 ```
 Finally, I set up DNS forwarding:
 ```
