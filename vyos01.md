@@ -1,4 +1,6 @@
 # Process
+To see only the configuration, go to the page below:
+* [[vyos1 Config]]
 ### Before Touching Anything
 The hostname had to be changed before I touched anything else. I went into config mode using `configure` and did the following:
 ```
