@@ -1,4 +1,7 @@
 # Process
+The config for vyos2 can be found below:
+* [[vyos2 Config]]
+
 ### Before Touching the Interfaces
 Similar to vyos01, I needed to set the hostname to the machine before touching anything else:
 ```
