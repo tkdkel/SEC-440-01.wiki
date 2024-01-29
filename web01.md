@@ -37,8 +37,4 @@ Then I used the `nano` command to edit both files.
 * **/etc/ssh/sshd_config:** Changed `ChallengeResponseAuthentication` to 'yes'
 
 All that was left was to restart the sshd service with `sudo systemctl restart sshd.service`
-
-## VRRP
-Once SSH 2fa was set up, I could add in VRRP. This was significantly easier than setting it up for vyos. Using `nmtui`, I added the following DNS addresses:
-* 10.0.5.2
-* 10.0.5.3
+>NOTE: I also installed apache along the way, which we've done before.
