@@ -2,4 +2,4 @@
 ## Configs
 * [[VyOS]]
 * [[web02]]
-* [[ha]]
+* [[ha1 and ha2]]
