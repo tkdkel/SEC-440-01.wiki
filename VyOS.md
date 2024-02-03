@@ -21,3 +21,13 @@ set service dns forwarding listen-address 10.0.6.1
 commit
 save
 ```
+
+## VRRP
+VRRP also needed to be configured:
+```
+set high-availability vrrp group OPT interface eth2
+set high-availability vrrp group OPT address 10.0.6.1/24
+set high-availability vrrp group OPT vrid 20
+set high-availability vrrp group OPT priority 200
+```
+>NOTE: priority 100 for vyos2
