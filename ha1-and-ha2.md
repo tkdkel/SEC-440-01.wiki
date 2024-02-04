@@ -49,4 +49,4 @@ sudo systemctl start keepalived
 sudo systemctl enable keepalived
 sudo systemctl status keepalived
 ```
-Once keepalived was up and running, I had to change the NAT rules on both vyos machines.
+Once keepalived was up and running, I had to [change a NAT rule](https://github.com/tkdkel/SEC-440-01/wiki/VyOS#update-nat-rule-after-keepalived) on both vyos machines.
