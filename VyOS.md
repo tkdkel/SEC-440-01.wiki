@@ -29,5 +29,16 @@ set high-availability vrrp group OPT interface eth2
 set high-availability vrrp group OPT address 10.0.6.1/24
 set high-availability vrrp group OPT vrid 20
 set high-availability vrrp group OPT priority 200
+commit
+save
 ```
 >NOTE: priority 100 for vyos2
+
+## Update NAT Rule (After KeepAliveD)
+After ha1 and ha2 were set up with keepalived, I had to update the NAT HTTP rule:
+```
+delete nat destination rule 20 translation address
+set nat destination rule 20 translation address 10.0.6.10
+commit
+save
+```
