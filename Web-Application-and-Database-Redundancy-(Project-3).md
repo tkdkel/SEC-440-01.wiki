@@ -16,4 +16,27 @@ I rebooted the machines quickly after this using `reboot` to get the hostname to
 
 Once the yaml was configured, I applied the netplan with `sudo netplan apply`.
 
-## Configure MariaDB
+## Configuring MariaDB
+In the assignment, we were recommended to use MariaDB as the database for the three VMs with Galera clustering for redundancy.  The first VM (u1) would be used as the initial cluster.
+### u1 Setup
+Before installing MariaDB I updated packages with `sudo apt update`. Then I was able to install MariaDB with `sudo apt install mariadb-server`. Once that was installed, I had to edit the `/etc/mysql/mariadb.conf.d/60-galera.cnf` file. This was the file after the changes:
+
+![image](https://github.com/tkdkel/SEC-440-01/assets/71239751/d34ddfc1-0e36-498a-86b4-de91cd2882df)
+
+After, I ran the cluster on u1:
+```
+sudo galera_new_cluster
+```
+I was able to check that it was running properly with the following command:
+```
+sudo mysql -u root -p -e "SHOW STATUS LIKE 'wsrep_cluster_size'"
+```
+
+![image](https://github.com/tkdkel/SEC-440-01/assets/71239751/70fddd05-9c40-4a03-9fe1-a8c8099f02cc)
+
+>NOTE: The cluster size value will show as 1 for now since u1 is the only cluster. This will change once the other clusters are set up
+
+### u2 and u3 Setup
+Then I moved over to u2. I repeated a very similar process to u1:
+1. Update with `sudo apt update`
+2.  
