@@ -23,6 +23,8 @@ Before installing MariaDB I updated packages with `sudo apt update`. Then I was 
 
 ![image](https://github.com/tkdkel/SEC-440-01/assets/71239751/d34ddfc1-0e36-498a-86b4-de91cd2882df)
 
+I also went into the `50-server.cnf` file and commented out the "bind-address" line.
+
 After, I ran the cluster on u1:
 ```
 sudo galera_new_cluster
@@ -37,6 +39,14 @@ sudo mysql -u root -p -e "SHOW STATUS LIKE 'wsrep_cluster_size'"
 >NOTE: The cluster size value will show as 1 for now since u1 is the only cluster. This will change once the other clusters are set up
 
 ### u2 and u3 Setup
+>NOTE: As of right now, u3 is corrupted and doesn't have a /usr/share file, so I can't use the `apt` command. I will probably need a fresh VM. For now, I just have u2.
 Then I moved over to u2. I repeated a very similar process to u1:
 1. Update with `sudo apt update`
-2.  
+2. Installed MariaDB with `sudo apt install mariadb-server`
+3. Configured the 60-galera.cnf files, keeping them the same as u1 except for changing u2's node address to 10.0.5.202 and u3's to 10.0.5.203
+4. Commented out the bind-address line in the 50-server.cnf file
+5. Restarted the service and checked to make sure it was running properly:
+```
+sudo systemctl restart mariadb.service
+sudo systemctl status mariadb.service
+```
