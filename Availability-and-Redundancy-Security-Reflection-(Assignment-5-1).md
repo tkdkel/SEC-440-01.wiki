@@ -1,6 +1,6 @@
 ### Problem 1
 <ins>Problem:</ins>  
-Due to how easily I tend to forget things and the amount of time I'm already spending on homework, I tried to make things easier for myself by keeping the same password across all of my VMs. It's also not the most secure password considering it's a character name followed by a year. Using this password for all of my VMs creates a significant security risk. If one VM's security is compromised, it can expose all of the other VMs to unauthorized access. 
+Due to how easily I tend to forget things and the amount of time I'm already spending on homework, I tried to make things easier for myself by keeping the same password across all of my VMs. It's also not the most secure password considering it's a character name followed by a year. This is a pretty large security risk, since if one VM's security is compromised, it can expose all of the other VMs to unauthorized access. 
 
 <ins>Solution:</ins>  
 The easiest way to fix this is to hold myself more accountable for creating stronger passwords. It should be more than 8 characters long with at least 1 capital letter, 1 number, and 1 special symbol. It wouldn't be too hard to utilize a password manager to securely store and manage the passwords.
