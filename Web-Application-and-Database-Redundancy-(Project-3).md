@@ -54,3 +54,37 @@ After this, I checked the cluster size again on u1, which showed that the value 
 ![image](https://github.com/tkdkel/SEC-440-01/assets/71239751/3795cc46-a686-4a22-97fc-5382d842786b)
 
 ## Securing the Database
+Once the clusters were set up, I secured my database:
+```
+sudo mariadb-secure-installation
+```
+This gave me some yes/no options, and I input the following:
+* Unix_socket auth: n
+* Root pass change: n
+* Remove anon users: Y
+* Disallow root login: n (we were informed we could allow it)
+* Remove test database: Y
+* Reload privilege tables: Y
+
+I quickly created an overarching admin account that I could use between VMs. I entered MariaDB with `sudo mysql -u root -p` then created a new user:
+```
+CREATE USER 'kel-adm'@'%' IDENTIFIED BY '(password)'; GRANT ALL PRIVILEGES ON *.* TO 'kel-adm'@'%' WITH GRANT OPTION; FLUSH PRIVILEGES;
+```
+Then I checked the cluster sizes on my other VMs to make sure they were synched:
+
+![image](https://github.com/tkdkel/SEC-440-01/assets/71239751/18c5fe4f-8e15-44f6-be1f-0237b2019537)
+
+## Load Balancing
+On ha01, I edited the haproxy config with `nano /etc/haproxy/haproxy.cfg` and changed/added the following:
+
+![image](https://github.com/tkdkel/SEC-440-01/assets/71239751/ab8c13aa-a912-4f02-96b7-e6577a3f9f19)
+
+Then I restarted haproxy:
+```
+sudo systemctl restart haproxy
+sudo systemctl status haproxy
+```
+
+These steps were repeated on ha02 as well. 
+
+# Tiered Web Application
