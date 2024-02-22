@@ -88,3 +88,5 @@ sudo systemctl status haproxy
 These steps were repeated on ha02 as well. 
 
 # Tiered Web Application
+## Setting up web01 and web02
+I decided to use PHP with MySQL for this part of the project since that was one of the recommendations from the project document. 
