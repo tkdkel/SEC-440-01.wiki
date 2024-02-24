@@ -89,4 +89,97 @@ These steps were repeated on ha02 as well.
 
 # Tiered Web Application
 ## Setting up web01 and web02
-I decided to use PHP with MySQL for this part of the project since that was one of the recommendations from the project document. 
+I decided to use PHP with MySQL for this part of the project since that was one of the recommendations from the project document. I had to install PHP on both web01 and web02:
+```
+setsebool -P httpd_can_network_connect_db on
+sudo yum install php php-mysql
+sudo systemctl restart httpd.service
+```
+Then I made a simple PHP file under `/var/www/html` called `info.php`:
+```
+<?php
+phpinfo();
+    ?>
+```
+I went onto my xubuntu-lan and made sure I could connect to the sites (http://10.0.5.100/info.php and http://10.0.5.101/info.php).
+
+## Creating the Database
+On u1, I went into mysql with `sudo mysql -u root -p` and created a database:
+```
+sudo mysql
+CREATE DATABASE birds;
+USE birds;
+CREATE TABLE budgies (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(150) NOT NULL,
+    age VARCHAR(50) NOT NULL,
+    hatch_day VARCHAR(150) NOT NULL,
+    weight VARCHAR(50) NOT NULL,
+    colours VARCHAR(100) NOT NULL,
+    description TEXT
+);
+```
+Then I inserted data into the table I created:
+```
+INSERT INTO budgies (name, age, hatch_day, weight, colours, description)
+VALUES
+    ('Kousei', '5.5 years', 'July 18, 2018', '35 grams', 'Green and yellow', 'desc.'),
+    ('Obi', 'Assumed to be around 7 years', 'Unknown', '38 grams', 'Blue and yellow', 'desc.');
+```
+>NOTE: In my actual table, I replaced 'desc.' with a description
+
+## PHP and MySQL on Web
+I had to allow access to the MySQL database by using a PHP file titled `birds.php`:
+```
+<?php
+// Info
+$servername = "10.0.5.201";
+$username = "kel-adm";
+$password = "password";
+$dbname = "birds"; // Replace with your database name
+
+// Get name from html
+$name = $_POST['name'];
+
+// Connect to DB
+$connect = new mysqli($servername, $username, $password, $dbname);
+if ($connect->connect_error) {
+    die("Connection failed: " . $connect->connect_error);
+}
+
+// SQL query
+$query = "SELECT * FROM budgies WHERE name = '".$name."'";
+$output = $connect->query($query) or die($connect->error.__LINE__);
+if ($output->num_rows > 0) {
+    while($row = $output->fetch_assoc()) {
+        echo "Name: " . $row["name"] . "<br>";
+        echo "Age: " . $row["age"] . "<br>";
+        echo "Hatch day: " . $row["hatch_day"] . "<br>";
+        echo "Weight: " . $row["weight"] . "<br>";
+        echo "Colours: " . $row["colours"] . "<br>";
+        echo "Description: " . $row["description"] . "<br><br>";
+    }
+} else {
+    echo "No results";
+}
+$connect->close();
+?>
+```
+I remade the `index.html` file as well:
+```
+<html>
+<body>
+<h1> Kel's Bird Info </h1>
+<form action="birds.php" method="post">
+Which bird do you want to know about? (Options: Kousei, Obi) </br>
+Bird name: <input type="text" name="name></br>
+<input type="submit">
+</form>
+</body>
+</html>
+```
+With that, I was able to access both sites and use the database as intended.
+
+![image](https://github.com/tkdkel/SEC-440-01/assets/71239751/d9a8e1a5-b777-4af6-a7c7-325568446d52)
+
+![image](https://github.com/tkdkel/SEC-440-01/assets/71239751/426021ae-1e04-47ea-8f07-4a6e94d1f4bc)
