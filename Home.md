@@ -8,7 +8,7 @@ This wiki will include all of my notes and labs from this class.
 [[ Web Application and Database Redundancy (Project 3)]]  
 
 ## Assignments
-[[Availability and Redundancy Security Reflection (Assignment 5-1)]] 
+[[Availability and Redundancy Security Reflection (Assignment 5‐1)]] 
 
 ## Labs
 [[Wireguard VPN (Lab 7‐1)]]  
