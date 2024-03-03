@@ -146,3 +146,8 @@ curl http://10.0.6.10
 ![image](https://github.com/tkdkel/SEC-440-01/assets/71239751/ed32038c-876c-404b-899e-37e963a44901)
 
 # Reflection
+
+# Sources
+* [List Network Interfaces in Ubuntu](https://learnubuntu.com/list-network-interfaces/)
+* [Linux Chmod Command](https://www.warp.dev/terminus/linux-chmod-command#:~:text=But%20you%20can%20also%20just,change%20permissions%20on%20a%20directory.&text=When%20using%20symbolic%20representation%2C%20u,%2C%20group%2C%20and%20other)
+* [WireGuard Quick Start](https://www.wireguard.com/quickstart/)
