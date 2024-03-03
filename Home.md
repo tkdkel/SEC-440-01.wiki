@@ -11,4 +11,4 @@ This wiki will include all of my notes and labs from this class.
 [[Availability and Redundancy Security Reflection (Assignment 5-1)]]  
 
 ## Labs
-[[Wireguard VPN (Lab 7-1)]]  
+[[Wireguard VPN (Lab 7‐1)]]  
