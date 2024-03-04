@@ -146,6 +146,7 @@ curl http://10.0.6.10
 ![image](https://github.com/tkdkel/SEC-440-01/assets/71239751/ed32038c-876c-404b-899e-37e963a44901)
 
 # Reflection
+Overall, I enjoyed this lab and it didn't give me too many issues. All of the troubleshooting I had to do was due to my own, small errors like mistyping something or forgetting to restart wg0. I liked using AWS with the environment we already have, especially since I've been using AWS in SYS-360. It's also been a while since I've used Wireguard, so it was good to have a refresher on how it works. 
 
 # Sources
 * [List Network Interfaces in Ubuntu](https://learnubuntu.com/list-network-interfaces/)
