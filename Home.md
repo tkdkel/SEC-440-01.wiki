@@ -12,3 +12,4 @@ This wiki will include all of my notes and labs from this class.
 
 ## Labs
 [[Wireguard VPN (Lab 7‐1)]]  
+[[Federated Identity Lab]]  
