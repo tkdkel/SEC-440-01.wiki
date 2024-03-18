@@ -46,3 +46,38 @@ Following that, I created file called `webapp.py` (also located in the `oauthlab
 * Change variables to use values from json file
 * Change last block to use SSL
 
+![image](https://github.com/tkdkel/SEC-440-01/assets/71239751/c875bc0a-52e7-40c9-a33b-1418da39d429)
+![image](https://github.com/tkdkel/SEC-440-01/assets/71239751/bb4d236e-ae9e-475d-923a-32e3e0bd4314)
+![image](https://github.com/tkdkel/SEC-440-01/assets/71239751/103c2e3a-bf15-4788-946e-99bd7d7c9ffb)
+![image](https://github.com/tkdkel/SEC-440-01/assets/71239751/42871317-a201-489b-a809-78a144b64ff2)
+
+Then I created a virtual environment and sourced it:
+```
+python3 -m venv venv
+source venv/bin/activate
+```
+
+![image](https://github.com/tkdkel/SEC-440-01/assets/71239751/e5ae296c-33c1-4586-a000-8c891c92aefb)
+
+I also installed the other requirements:
+```
+pip3 install wheel
+pip3 install Flask
+pip3 install pyOpenSSL
+pip3 install requests_oauthlib
+```
+After that, I was able to run the Python app:
+```
+python3 webapp.py
+```
+
+![image](https://github.com/tkdkel/SEC-440-01/assets/71239751/2934a6b2-a606-4063-8b56-292f878bc255)
+
+I went to the URL it gave me (https://127.0.0.1:5000), which gave me an authorization screen:
+
+![image](https://github.com/tkdkel/SEC-440-01/assets/71239751/6cb3be25-abb2-4ef3-9cb8-2cb524049ac3)
+
+Once I authorized the app, I was able to see the data on my profile:
+
+![image](https://github.com/tkdkel/SEC-440-01/assets/71239751/db68ec80-d85b-4c66-8cec-a4256494a3c4)
+
