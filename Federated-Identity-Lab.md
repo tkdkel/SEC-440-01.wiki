@@ -118,3 +118,5 @@ python3 webapp.py
 
 ![image](https://github.com/tkdkel/SEC-440-01/assets/71239751/67365b2c-ddda-4b24-9507-b74f73f97383)
 
+# Reflection
+This lab was interesting, but very tedious for me. I'm not very good with repeating things cause I start to lose focus, so it took me longer than it probably should have. There was also a point where I couldn't connect to the EC2 public DNS, which was probably due to a slow connection. It decided to connect after me sitting there for 10 minutes. Aside from that, it was pretty straight-forward and I enjoyed working GitHub into AWS and our VMs. 
