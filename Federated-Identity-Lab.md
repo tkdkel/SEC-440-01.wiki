@@ -81,3 +81,34 @@ Once I authorized the app, I was able to see the data on my profile:
 
 ![image](https://github.com/tkdkel/SEC-440-01/assets/71239751/db68ec80-d85b-4c66-8cec-a4256494a3c4)
 
+# Creating the OAuth “Prod App” for AWS
+After the app was authorized, I created a new Ubuntu 22.04 LTS instance on AWS via the AWS Academy Learner Lab. I also set the security group to allow tcp/5000 through.
+
+![image](https://github.com/tkdkel/SEC-440-01/assets/71239751/728d668c-6260-4bdc-b2b0-e9c457e6e1fb)
+![image](https://github.com/tkdkel/SEC-440-01/assets/71239751/dab74e58-e8e6-4034-b519-e631f2290756)
+
+Then I created a new Github OAuth App called Prod to use on the EC2 server, following the same steps as I did the first time.
+
+![image](https://github.com/tkdkel/SEC-440-01/assets/71239751/9f547037-9a08-454b-a0c3-e0cb9eaa8e46)
+ 
+>NOTE: The Homepage URL and callback URL are the public IPv4 address of the EC2 instance
+
+On xubuntu-wan, I downloaded the keypair I created and used it to SSH into the EC2 instance:
+```
+chmod 400 fedidentity.pem
+ssh -i fedidentity.pem ubuntu@ec2-3-82-60-228.compute-1.amazonaws.com
+```
+
+![image](https://github.com/tkdkel/SEC-440-01/assets/71239751/8876c91a-f38f-499a-b416-5175d47275fd)
+
+I made a second webapp.py file on the AWS server called `webapp2.py`, which was edited to add the following line to the end:
+```
+app.run(host=”0.0.0.0”, port=”5000”,ssl_context="adhoc")
+```
+I also downloaded the requirements (like in the first step) and created a `creds.json` file. Then I set up the environment and ran it:
+```
+python3 -m venv venv
+source venv/bin/activate
+pip3 install wheel Flask pyOpenSSL request_oauthlib
+python3 webapp.py
+```
