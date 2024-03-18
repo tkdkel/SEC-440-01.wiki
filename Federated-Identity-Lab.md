@@ -112,3 +112,9 @@ source venv/bin/activate
 pip3 install wheel Flask pyOpenSSL request_oauthlib
 python3 webapp.py
 ```
+> NOTE: I almost cried trying to get this to connect then it magically connected. Cool
+
+![image](https://github.com/tkdkel/SEC-440-01/assets/71239751/40dcd30c-fd4d-4016-ac59-57136f014e5e)
+
+![image](https://github.com/tkdkel/SEC-440-01/assets/71239751/67365b2c-ddda-4b24-9507-b74f73f97383)
+
